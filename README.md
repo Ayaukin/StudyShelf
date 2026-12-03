@@ -5,7 +5,7 @@
 
 | | |
 |---|---|
-| **Live application** | [GitHub Pages link — add after deployment](https://USERNAME.github.io/REPOSITORY/) |
+| **Live application** | [GitHub Pages link — add after deployment](https://Ayaukin.github.io/StudyShelf/) |
 | **GitHub repository** | [Repository link](https://github.com/Ayaukin/StudyShelf) |
 | **Canva design** | [StudyShelf — UI Design (Canva)](https://www.canva.com/d/v5kwn8WJ_u-UrVS) · PDF export: [`design/StudyShelf-UI-Design-Canva.pdf`](design/StudyShelf-UI-Design-Canva.pdf) |
 | **Section** | 02-P |
@@ -213,8 +213,8 @@ Every member is responsible for understanding and explaining the complete codeba
 
 Each member committed their own part of the project from their own GitHub account in small, incremental commits.
 The commit history shows who added each part:
-[Commits](https://github.com/USERNAME/REPOSITORY/commits/main) ·
-[Contributors graph](https://github.com/USERNAME/REPOSITORY/graphs/contributors)
+[Commits](https://github.com/Ayaukin/StudyShelf/commits/main) ·
+[Contributors graph](https://github.com/Ayaukin/StudyShelf/graphs/contributors)
 
 | Member | Parts of the project they own and committed |
 |---|---|
