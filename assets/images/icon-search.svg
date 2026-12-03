@@ -1,0 +1,12 @@
+<!--
+  Student Names: Zhasmina Askarova, Ayaulym Altynbek, Assylzat Tauyekel
+  Student IDs: 240116069, 240116049, 240116007
+  Course: PED 379 — Web Programming
+  Section: 02-P
+  Assignment: Midterm 2 Project
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" width="56" height="56">
+  <rect width="56" height="56" rx="16" fill="#E8EBFF"/>
+  <circle cx="25" cy="25" r="10" fill="none" stroke="#3347D6" stroke-width="3.5"/>
+  <path d="M32.5 32.5 L40 40" stroke="#3347D6" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
