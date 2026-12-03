@@ -1,0 +1,95 @@
+<!--
+  Student Names: Zhasmina Askarova, Ayaulym Altynbek, Assylzat Tauyekel
+  Student IDs: 240116069, 240116049, 240116007
+  Course: PED 379 — Web Programming
+  Section: 02-P
+  Assignment: Midterm 2 Project
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="StudyShelf helps SDU students find learning resources from the Open Library and join study groups for their courses.">
+  <title>StudyShelf — Learning Resource Hub for SDU Students</title>
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home">
+        <img src="assets/images/logo.svg" alt="StudyShelf logo: a stack of three books" width="40" height="40">
+        <span class="brand-name">StudyShelf</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="visually-hidden">Open menu</span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#home">Home</a></li>
+          <li><a class="nav-link" href="#resources">Find Resources</a></li>
+          <li><a class="nav-link" href="#study-group">Study Groups</a></li>
+          <li><a class="nav-link" href="#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <p class="eyebrow">For SDU students</p>
+          <h1 id="hero-title">Find the right books. Join the right study group.</h1>
+          <p class="hero-text">
+            StudyShelf searches millions of titles in the Open Library catalogue and helps you
+            sign up for a study group for your course — all on one page.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#resources">Search resources</a>
+            <a class="btn btn-secondary" href="#study-group">Join a study group</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>Millions</strong> of free book records</li>
+            <li><strong>7</strong> study subjects</li>
+            <li><strong>100%</strong> free for students</li>
+          </ul>
+        </div>
+        <figure class="hero-media">
+          <img src="assets/images/hero-illustration.svg"
+               alt="Illustration of a laptop showing a book search, next to a stack of books, a plant and a coffee mug on a desk"
+               width="520" height="440">
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand brand--light" href="#home">
+        <img src="assets/images/logo.svg" alt="StudyShelf logo: a stack of three books" width="32" height="32">
+        <span class="brand-name">StudyShelf</span>
+      </a>
+      <p>PED 379 — Web Programming · Midterm 2 Project · 2026</p>
+      <p>
+        Book data and covers from the
+        <a href="https://openlibrary.org/developers/api" target="_blank" rel="noopener noreferrer">Open Library API</a>,
+        a project of the Internet Archive.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
