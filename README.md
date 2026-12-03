@@ -7,7 +7,7 @@
 |---|---|
 | **Live application** | [GitHub Pages link — add after deployment](https://Ayaukin.github.io/StudyShelf/) |
 | **GitHub repository** | [Repository link](https://github.com/Ayaukin/StudyShelf) |
-| **Canva design** | [StudyShelf — UI Design (Canva)](https://www.canva.com/d/v5kwn8WJ_u-UrVS) · PDF export: [`design/StudyShelf-UI-Design-Canva.pdf`](design/StudyShelf-UI-Design-Canva.pdf) |https://canva.link/lg5kwzowosahxox
+| **Canva design** | [StudyShelf — UI Design (Canva)](https://canva.link/nxhp8pando7qk0s) · PDF export: [`design/StudyShelf-UI-Design-Canva.pdf`](https://github.com/Ayaukin/StudyShelf/raw/main/design/StudyShelf-UI-Design-Canva.pdf) |
 | **Section** | 02-P |
 
 ![StudyShelf desktop screenshot](design/screenshots/desktop-hero.png)
