@@ -1,0 +1,12 @@
+.env
+.env.*
+config.local.js
+secrets.*
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+node_modules/
+*.zip
