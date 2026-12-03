@@ -101,6 +101,135 @@
       </div>
     </section>
 
+    <section class="study-group" id="study-group" aria-labelledby="study-group-title">
+      <div class="container study-group-inner">
+        <div class="study-group-intro">
+          <p class="eyebrow">Study together</p>
+          <h2 class="section-title" id="study-group-title">Join a study group</h2>
+          <p>
+            Students who study in small groups stay motivated and understand difficult topics faster.
+            Fill in the form and we will place you in a group for your subject.
+          </p>
+          <ul class="benefit-list">
+            <li>Weekly sessions of 1–2 hours</li>
+            <li>Online or on campus — you choose</li>
+            <li>Groups of 3–5 students from your course</li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <form class="study-form" id="study-form" novalidate>
+            <p class="form-note">Fields marked with <span class="required" aria-hidden="true">*</span> are required.</p>
+
+            <div class="form-summary" id="form-summary" role="alert" hidden></div>
+
+            <div class="form-grid">
+              <div class="form-field form-field--full" data-field="fullName">
+                <label class="form-label" for="fullName">Full name <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" type="text" id="fullName" name="fullName"
+                       autocomplete="name" required aria-describedby="fullName-hint fullName-error">
+                <p class="field-hint" id="fullName-hint">First and last name, e.g. Aruzhan Sadykova</p>
+                <p class="field-error" id="fullName-error"></p>
+              </div>
+
+              <div class="form-field" data-field="studentId">
+                <label class="form-label" for="studentId">Student ID <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" type="text" id="studentId" name="studentId"
+                       inputmode="numeric" autocomplete="off" required aria-describedby="studentId-hint studentId-error">
+                <p class="field-hint" id="studentId-hint">9 digits, e.g. 220107045</p>
+                <p class="field-error" id="studentId-error"></p>
+              </div>
+
+              <div class="form-field" data-field="email">
+                <label class="form-label" for="email">SDU email <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" type="email" id="email" name="email"
+                       autocomplete="email" required aria-describedby="email-hint email-error">
+                <p class="field-hint" id="email-hint">e.g. 220107045@stu.sdu.edu.kz</p>
+                <p class="field-error" id="email-error"></p>
+              </div>
+
+              <div class="form-field" data-field="subject">
+                <label class="form-label" for="subject">Subject <span class="required" aria-hidden="true">*</span></label>
+                <select class="form-control" id="subject" name="subject" required aria-describedby="subject-error">
+                  <option value="">Choose a subject…</option>
+                  <option value="Web programming">Web programming</option>
+                  <option value="JavaScript">JavaScript</option>
+                  <option value="Algorithms">Algorithms</option>
+                  <option value="Databases">Databases</option>
+                  <option value="Calculus">Calculus</option>
+                  <option value="Academic writing">Academic writing</option>
+                  <option value="Psychology">Psychology</option>
+                </select>
+                <p class="field-error" id="subject-error"></p>
+              </div>
+
+              <div class="form-field" data-field="sessionDate">
+                <label class="form-label" for="sessionDate">First session date <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" type="date" id="sessionDate" name="sessionDate"
+                       required aria-describedby="sessionDate-hint sessionDate-error">
+                <p class="field-hint" id="sessionDate-hint">Today or within the next 60 days</p>
+                <p class="field-error" id="sessionDate-error"></p>
+              </div>
+
+              <div class="form-field" data-field="hours">
+                <label class="form-label" for="hours">Hours per week <span class="required" aria-hidden="true">*</span></label>
+                <input class="form-control" type="number" id="hours" name="hours"
+                       min="1" max="10" step="1" required aria-describedby="hours-hint hours-error">
+                <p class="field-hint" id="hours-hint">A whole number from 1 to 10</p>
+                <p class="field-error" id="hours-error"></p>
+              </div>
+
+              <fieldset class="form-field form-field--full choice-group" data-field="format" aria-describedby="format-error">
+                <legend class="form-label">Session format <span class="required" aria-hidden="true">*</span></legend>
+                <div class="choice-options">
+                  <div class="choice">
+                    <input type="radio" id="format-online" name="format" value="Online" required>
+                    <label for="format-online">Online</label>
+                  </div>
+                  <div class="choice">
+                    <input type="radio" id="format-campus" name="format" value="On campus">
+                    <label for="format-campus">On campus</label>
+                  </div>
+                </div>
+                <p class="field-error" id="format-error"></p>
+              </fieldset>
+
+              <div class="form-field form-field--full" data-field="goals">
+                <label class="form-label" for="goals">Your learning goals <span class="optional">(optional)</span></label>
+                <textarea class="form-control" id="goals" name="goals" rows="4"
+                          aria-describedby="goals-counter goals-error"
+                          placeholder="e.g. I want to prepare for the final exam and practise DOM manipulation."></textarea>
+                <p class="char-counter" id="goals-counter">0 / 300 characters</p>
+                <p class="field-error" id="goals-error"></p>
+              </div>
+
+              <div class="form-field form-field--full" data-field="agree">
+                <div class="checkbox-row">
+                  <input type="checkbox" id="agree" name="agree" value="yes" required aria-describedby="agree-error">
+                  <label for="agree">I agree to share my name and email with the members of my study group. <span class="required" aria-hidden="true">*</span></label>
+                </div>
+                <p class="field-error" id="agree-error"></p>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">Join study group</button>
+          </form>
+
+          <div class="success-panel" id="success-panel" tabindex="-1" hidden>
+            <img src="assets/images/icon-success.svg" alt="Green circle with a white check mark" width="72" height="72">
+            <h3>Registration accepted!</h3>
+            <p class="success-message" id="success-message"></p>
+            <dl class="success-details" id="success-details"></dl>
+            <p class="success-note">This is a demo: your data is processed only in your browser and is not sent to any server.</p>
+            <div class="success-actions">
+              <button class="btn btn-primary" type="button" id="find-subject-books">Find books for this subject</button>
+              <button class="btn btn-secondary" type="button" id="register-another">Register another student</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="about" id="about" aria-labelledby="about-title">
       <div class="container about-inner">
         <div class="about-text">
