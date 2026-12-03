@@ -6,7 +6,7 @@
 | | |
 |---|---|
 | **Live application** | [GitHub Pages link — add after deployment](https://USERNAME.github.io/REPOSITORY/) |
-| **GitHub repository** | [Repository link](https://github.com/USERNAME/REPOSITORY) |
+| **GitHub repository** | [Repository link](https://github.com/Ayaukin/StudyShelf) |
 | **Canva design** | [StudyShelf — UI Design (Canva)](https://www.canva.com/d/v5kwn8WJ_u-UrVS) · PDF export: [`design/StudyShelf-UI-Design-Canva.pdf`](design/StudyShelf-UI-Design-Canva.pdf) |
 | **Section** | 02-P |
 
