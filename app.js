@@ -234,6 +234,153 @@ function clearResults() {
   resultsGrid.replaceChildren();
 }
 
+function setStatus(state, message, extraElement = null) {
+  searchStatus.className = `search-status status-${state}`;
+
+  const icon = state === 'loading' ? createElement('span', 'spinner') : createElement('span', 'status-icon');
+  const symbols = { idle: 'i', success: '✓', empty: '?', error: '!' };
+  if (state !== 'loading') {
+    icon.dataset.symbol = symbols[state];
+  }
+  icon.setAttribute('aria-hidden', 'true');
+
+  searchStatus.replaceChildren(icon, createElement('p', '', message));
+  if (extraElement) {
+    searchStatus.append(extraElement);
+  }
+}
+
+function setSearchBusy(isBusy) {
+  isSearching = isBusy;
+  searchButton.disabled = isBusy;
+  searchButton.textContent = isBusy ? 'Searching…' : 'Search';
+  topicButtons.forEach((button) => {
+    button.disabled = isBusy;
+  });
+  resultsGrid.setAttribute('aria-busy', String(isBusy));
+}
+
+function showIdleState() {
+  setStatus('idle', 'Type a topic above or choose a popular topic to see live results.');
+}
+
+function showLoadingState(query) {
+  setStatus('loading', `Searching Open Library for "${query}"…`);
+  renderSkeletons();
+}
+
+function showSuccessState(query, totalFound, shownCount) {
+  setStatus(
+    'success',
+    `Found ${totalFound.toLocaleString('en-US')} results for "${query}". Showing the top ${shownCount}.`,
+  );
+}
+
+function showEmptyState(query) {
+  clearResults();
+  setStatus('empty', `No books found for "${query}". Check the spelling or try a broader topic, e.g. "programming".`);
+}
+
+function showErrorState(message) {
+  clearResults();
+  const retryButton = createElement('button', 'btn btn-secondary status-retry', 'Try again');
+  retryButton.type = 'button';
+  retryButton.addEventListener('click', () => {
+    if (lastSearch) {
+      searchResources(lastSearch.query, lastSearch.searchBy);
+    }
+  });
+  setStatus('error', message, retryButton);
+}
+
+function getErrorMessage(error) {
+  if (error.name === 'AbortError') {
+    return 'The request took too long. Open Library may be busy right now — please try again.';
+  }
+  if (error.status) {
+    return `Open Library returned an error (HTTP ${error.status}). Please try again in a moment.`;
+  }
+  return 'We could not load results. Check your internet connection and try again.';
+}
+
+async function searchResources(query, searchBy) {
+  if (isSearching) {
+    return;
+  }
+
+  lastSearch = { query, searchBy };
+  setSearchBusy(true);
+  showLoadingState(query);
+
+  try {
+    const data = await fetchJson(buildSearchUrl(query, searchBy));
+    const books = Array.isArray(data.docs) ? data.docs.map(normalizeBook) : [];
+
+    if (books.length === 0) {
+      showEmptyState(query);
+    } else {
+      renderBooks(books);
+      showSuccessState(query, data.numFound ?? books.length, books.length);
+    }
+  } catch (error) {
+    showErrorState(getErrorMessage(error));
+    console.warn('Open Library request failed:', error.message);
+  } finally {
+    setSearchBusy(false);
+  }
+}
+
+function validateSearchQuery(value) {
+  const query = value.trim();
+  if (query === '') {
+    return 'Please type a topic, title, or author to search for.';
+  }
+  if (query.length < 2) {
+    return 'Your search must be at least 2 characters long.';
+  }
+  if (query.length > 100) {
+    return 'Please keep your search under 100 characters.';
+  }
+  return '';
+}
+
+function showSearchError(message) {
+  const wrapper = searchForm.querySelector('[data-field="searchQuery"]');
+  wrapper.classList.toggle('is-invalid', message !== '');
+  searchInput.setAttribute('aria-invalid', String(message !== ''));
+  searchError.textContent = message;
+}
+
+searchForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const errorMessage = validateSearchQuery(searchInput.value);
+  showSearchError(errorMessage);
+
+  if (errorMessage) {
+    searchInput.focus();
+    return;
+  }
+
+  searchResources(searchInput.value.trim(), searchBySelect.value);
+});
+
+searchInput.addEventListener('input', () => {
+  if (searchError.textContent) {
+    showSearchError(validateSearchQuery(searchInput.value));
+  }
+});
+
+topicButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const topic = button.dataset.topic;
+    searchInput.value = topic;
+    searchBySelect.value = 'q';
+    showSearchError('');
+    searchResources(topic, 'q');
+  });
+});
+
 const NAME_PATTERN = /^[\p{L}' -]+$/u;
 const STUDENT_ID_PATTERN = /^\d{9}$/;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -367,7 +514,140 @@ function validateForm() {
   return { values, invalidFields };
 }
 
+function focusField(name) {
+  const control = studyForm.elements[name];
+  const target = control instanceof RadioNodeList ? control[0] : control;
+  target.focus();
+}
+
+function showFormSummary(errorCount) {
+  formSummary.textContent =
+    errorCount === 1
+      ? 'Please fix 1 error highlighted below.'
+      : `Please fix the ${errorCount} errors highlighted below.`;
+  formSummary.hidden = false;
+}
+
+function hideFormSummary() {
+  formSummary.textContent = '';
+  formSummary.hidden = true;
+}
+
+function updateGoalsCounter() {
+  const length = goalsInput.value.length;
+  goalsCounter.textContent = `${length} / ${GOALS_MAX_LENGTH} characters`;
+  goalsCounter.classList.toggle('is-over', length > GOALS_MAX_LENGTH);
+}
+
+function resetFieldStates() {
+  FIELD_NAMES.forEach((name) => {
+    const wrapper = studyForm.querySelector(`[data-field="${name}"]`);
+    wrapper.classList.remove('is-invalid', 'is-valid');
+    document.getElementById(`${name}-error`).textContent = '';
+    wrapper.querySelectorAll('input, select, textarea').forEach((control) => {
+      control.removeAttribute('aria-invalid');
+    });
+  });
+}
+
+function renderSuccessDetails(registration) {
+  const details = [
+    ['Name', registration.fullName],
+    ['Student ID', registration.studentId],
+    ['Email', registration.email],
+    ['Subject', registration.subject],
+    ['First session', formatDate(registration.sessionDate)],
+    ['Hours per week', registration.hours],
+    ['Format', registration.format],
+  ];
+
+  if (registration.goals) {
+    details.push(['Goals', registration.goals]);
+  }
+
+  const elements = [];
+  details.forEach(([label, value]) => {
+    elements.push(createElement('dt', '', label), createElement('dd', '', value));
+  });
+  successDetails.replaceChildren(...elements);
+}
+
+function processRegistration(registration) {
+  lastRegistration = registration;
+  const firstName = registration.fullName.split(' ')[0];
+
+  successMessage.textContent = `Thank you, ${firstName}! You have joined the ${registration.subject} study group.`;
+  renderSuccessDetails(registration);
+  findSubjectButton.textContent = `Find books on ${registration.subject}`;
+
+  studyForm.hidden = true;
+  successPanel.hidden = false;
+  successPanel.focus();
+}
+
+studyForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  const { values, invalidFields } = validateForm();
+
+  if (invalidFields.length > 0) {
+    showFormSummary(invalidFields.length);
+    focusField(invalidFields[0]);
+    return;
+  }
+
+  hideFormSummary();
+  processRegistration(values);
+});
+
+studyForm.addEventListener('input', (event) => {
+  const { name } = event.target;
+  if (!Object.hasOwn(validationRules, name)) {
+    return;
+  }
+  if (name === 'goals') {
+    updateGoalsCounter();
+  }
+  const wrapper = studyForm.querySelector(`[data-field="${name}"]`);
+  if (wrapper.classList.contains('is-invalid')) {
+    validateField(name);
+  }
+});
+
+studyForm.addEventListener('change', (event) => {
+  const { name } = event.target;
+  if (Object.hasOwn(validationRules, name)) {
+    validateField(name);
+  }
+});
+
+registerAnotherButton.addEventListener('click', () => {
+  studyForm.reset();
+  resetFieldStates();
+  hideFormSummary();
+  updateGoalsCounter();
+  successPanel.hidden = true;
+  studyForm.hidden = false;
+  studyForm.elements.fullName.focus();
+});
+
+findSubjectButton.addEventListener('click', () => {
+  if (!lastRegistration) {
+    return;
+  }
+  const subject = lastRegistration.subject;
+  searchInput.value = subject;
+  searchBySelect.value = 'q';
+  showSearchError('');
+  resourcesSection.scrollIntoView();
+  searchResources(subject, 'q');
+});
+
 function init() {
+  sessionDateInput.min = getIsoDate(0);
+  sessionDateInput.max = getIsoDate(MAX_DAYS_AHEAD);
+  updateGoalsCounter();
+  showIdleState();
 }
 
 init();
